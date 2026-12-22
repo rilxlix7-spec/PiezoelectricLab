@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiezoLab – Piezoelectric Energy Harvesting Platform</title>
+<meta name="claude:search" content="PiezoLab is a bilingual (English/Arabic) engineering and educational web platform for piezoelectric vibration energy harvesting. Visitors read a scientific library, design a PZT-5H / aluminium bimorph cantilever, run a finite-element simulation with animated beam motion and frequency response, plot parametric charts, compare designs and browse research resources. Dark navy and white layout with cyan accents, like an engineering lab tool.">
+<meta name="description" content="PiezoLab: learn, design, simulate and analyze piezoelectric cantilever energy harvesters with a validated finite-element engine (PZT-5H / aluminium bimorph).">
+<meta name="theme-color" content="#081530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23081530'/%3E%3Cpath d='M5 18 Q16 10 27 13' stroke='%2312b8cc' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M5 22 Q16 14 27 17' stroke='%23e9806f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css?v=3">
+<script>try{var plT=localStorage.getItem('pl.theme');plT=plT&&JSON.parse(plT);if(plT==='light'||plT==='dark')document.documentElement.setAttribute('data-theme',plT)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PiezoLab","applicationCategory":"EducationalApplication","description":"Piezoelectric energy harvesting platform: learn, design, simulate, analyze.","inLanguage":["en","ar"]}</script>
+</head>
+<body>
+<a href="#main" class="btn skip" data-i18n="skip">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="PiezoLab home">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0e2148"/><path d="M5 18 Q16 10 27 13" stroke="#12b8cc" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M5 22 Q16 14 27 17" stroke="#e9806f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span>PiezoLab<small data-i18n="tagline">Explore. Learn. Design. Simulate.</small></span></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Menu">☰</button>
+  <nav class="main" id="mainNav" aria-label="Main">
+    <a href="#home" data-i18n="nav.home">Home</a><a href="#project" data-i18n="nav.project">Case study</a><a href="#learn" data-i18n="nav.learn">Learn</a><a href="#design" data-i18n="nav.design">Design</a><a href="#simulate" data-i18n="nav.simulate">Simulate</a><a href="#analyze" data-i18n="nav.analyze">Analyze</a><a href="#applications" data-i18n="nav.applications">Applications</a><a href="#research" data-i18n="nav.research">Research</a>
+  </nav>
+  <div class="hctl">
+    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="i-moon" d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg></button>
+    <button id="langBtn" class="small" lang="ar">العربية</button>
+  </div>
+</div></header>
+
+<main id="main">
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Piezoelectric energy harvesting</span>
+    <h1 data-i18n="hero.title">Turn vibration into electricity — and see exactly how.</h1>
+    <p class="sub" data-i18n="hero.sub"></p>
+    <div class="ctas"><a class="btn primary" href="#design"><span data-i18n="hero.cta1">Open the Beam Designer</span><span class="arrow" aria-hidden="true">→</span></a><a class="btn ghost" href="#learn" data-i18n="hero.cta2">Read the science</a></div>
+  </div>
+  <div class="hero-vis">
+  <div class="stage">
+    <div class="stage-bar"><span class="live-dot" data-i18n="stage.live">Live FEM</span><span class="spec">PZT-5H / Al 1050 · 150 × 25 mm</span></div>
+    <svg id="heroSvg" viewBox="0 0 640 300" role="img" aria-label="Animated cantilever beam generating voltage"></svg>
+    <div class="cap"><span><span data-i18n="hero.live">Live model · reference beam at</span> <b class="num" id="heroF">25 Hz</b></span><span data-i18n="hero.slow"></span></div>
+  </div>
+  <dl class="credits">
+    <div><dt data-i18n="cr.by">Prepared by</dt><dd data-i18n="cr.byName">Emtenan Ebrahim Grifa</dd></div>
+    <div><dt data-i18n="cr.sup">Supervised by</dt><dd data-i18n="cr.supName">Al Kasim Camour</dd></div>
+  </dl>
+  </div>
+</div>
+<div class="wrap stwrap"><div class="refhead"><span class="badge ref" data-i18n="badge.ref">Original research result</span><b data-i18n="ref.title">Reference model results — graduation project</b><a href="#project" data-i18n="ref.more">Full case study →</a></div><div class="stats" id="heroStats"></div><p class="refnote" id="refNote"></p></div>
+</div>
+<div class="band"><div class="wrap">
+  <span class="kicker" data-i18n="k.how">How it works</span>
+  <h2 data-i18n="home.what">What is piezoelectric energy harvesting?</h2>
+  <p style="max-width:820px;font-size:17.5px;color:var(--muted)" data-i18n="home.what.p"></p>
+  <div class="flow4" id="flow4"></div>
+</div></div>
+<div class="band" style="padding-top:8px"><div class="wrap">
+  <span class="kicker" data-i18n="k.platform">Tools</span>
+  <h2 data-i18n="home.features">Platform</h2>
+  <div class="grid3" id="featGrid" style="margin-top:28px"></div>
+</div></div>
+<div class="band dark"><div class="wrap grid2" style="align-items:center;gap:40px 56px">
+  <div><span class="eyebrow" data-i18n="k.valid">Validated against MATLAB &amp; COMSOL</span><h2 style="margin-top:16px" data-i18n="home.ref">Scientific foundation</h2><p class="muted" data-i18n="home.ref.p"></p></div>
+  <div class="valid-card" id="homeValid"></div>
+</div></div>
+</section>
+
+<!-- ================= CASE STUDY ================= -->
+<section class="page" id="p-project">
+<div class="phead"><div class="wrap"><span class="badge ref" data-i18n="badge.ref">Original research result</span><h2 style="margin-top:10px" id="csTitle"></h2><p id="csSub"></p></div></div>
+<div class="wrap cs"><nav id="csNav" aria-label="Case study sections"></nav><div id="csBody"></div></div>
+</section>
+
+<!-- ================= LEARN ================= -->
+<section class="page" id="p-learn">
+<div class="phead"><div class="wrap"><h2 data-i18n="learn.title">Scientific library</h2><p id="learnIntro"></p></div></div>
+<div class="wrap learn"><div class="toc" role="tablist" id="toc"></div><article class="article" id="article" aria-live="polite"></article></div>
+</section>
+
+<!-- ================= DESIGN ================= -->
+<section class="page" id="p-design">
+<div class="phead"><div class="wrap"><span class="badge live" data-i18n="badge.live">Live simulation</span><h2 style="margin-top:10px" data-i18n="design.title">Beam designer</h2><p data-i18n="design.sub"></p></div></div>
+<div class="wrap dz">
+  <form class="ctl" id="designForm" novalidate></form>
+  <div class="prev">
+    <div class="card svgbox"><h3 style="margin:0 0 8px;font-size:17px" data-i18n="design.preview">Beam preview</h3><svg id="sideSvg" viewBox="0 0 640 190"></svg><div class="grid2" style="gap:12px;margin-top:6px"><div><div class="small muted" data-i18n="design.section"></div><svg id="secSvg" viewBox="0 0 330 112" style="max-width:380px"></svg></div><div id="modeMini"></div></div></div>
+    <div class="card"><h3 style="margin:0 0 10px;font-size:17px" data-i18n="design.op">Operating point</h3><div class="mgrid" id="opGrid"></div><div class="warns" id="warns"></div></div>
+    <div class="card"><h3 style="margin:0 0 10px;font-size:17px" data-i18n="design.const">Section constants</h3><div class="mgrid" id="constGrid"></div></div>
+    <div class="card"><div class="acts">
+      <button type="button" id="bReset" data-i18n="btn.reset">Reset</button>
+      <button type="button" class="primary" id="bSim" data-i18n="btn.simulate">Simulate</button>
+      <button type="button" id="bAn" data-i18n="btn.analyze">Analyze</button>
+      <button type="button" id="bExport" data-i18n="btn.export">Export JSON</button>
+      <label class="btn" style="color:var(--ink);font-size:15px"><span data-i18n="btn.import">Import JSON</span><input type="file" id="bImport" accept="application/json,.json" hidden></label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><input id="dName" maxlength="80" style="flex:1 1 200px" aria-label="Design name"><button type="button" id="bSave" class="primary" data-i18n="btn.save">Save design</button></div>
+    <p class="small muted" id="storeMode" style="margin:6px 0 0"></p>
+    <div class="saved"><h3 style="font-size:16px;margin:16px 0 4px" data-i18n="design.saved">Saved designs</h3><ul id="savedList"></ul></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= SIMULATE ================= -->
+<section class="page" id="p-simulate">
+<div class="phead"><div class="wrap"><span class="badge live" data-i18n="badge.live">Live simulation</span><h2 style="margin-top:10px" data-i18n="sim.title">Simulation lab</h2><p data-i18n="sim.sub"></p></div></div>
+<div class="wrap" style="padding-bottom:88px">
+  <div class="livebar"><span class="small muted" data-i18n="sim.live"></span></div>
+  <div class="simbar" id="simGeom"></div>
+  <div class="simbar" style="margin-top:0">
+    <div><label for="sF"><span data-i18n="p.f">Excitation frequency f</span> · <span class="v" id="sFv"></span></label><input type="range" id="sF" min="0" max="1000" step="1"></div>
+    <div><label for="sR"><span data-i18n="p.RL">Load resistance</span> · <span class="v" id="sRv"></span></label><input type="range" id="sR" min="2" max="7" step="0.01"></div>
+    <div><label for="sW"><span data-i18n="p.wbase">Base amplitude</span> · <span class="v" id="sWv"></span></label><input type="range" id="sW" min="0.1" max="3" step="0.05"></div>
+    <div style="display:flex;gap:8px"><button id="sPlay" class="primary" style="flex:1" data-i18n="sim.play">Pause</button><button id="sReset" title="Reset" aria-label="Reset to 25 Hz, 8 kΩ, 1 mm">↺</button></div>
+  </div>
+  <div class="simmain">
+    <div class="lab"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px"><b data-i18n="sim.beam">Beam motion</b><span id="simInfo" class="num"></span></div><svg id="simSvg" viewBox="0 0 720 300"></svg>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><b data-i18n="sim.voltage">Load voltage</b><span class="num" id="vInfo"></span></div><svg id="vSvg" viewBox="0 0 720 120"></svg></div>
+    <div><div class="read" id="simRead"></div><div class="warns" id="simWarns"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="chart-card"><div class="chart-head"><h3 data-i18n="sim.frf">Frequency response</h3><div class="exp" data-exp="frf"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><select id="frfQ" style="width:auto"><option value="P" data-i18n="q.P">Average power</option><option value="Vpeak" data-i18n="q.Vpeak">Peak voltage</option><option value="wtip" data-i18n="q.wtip">Tip displacement</option></select>
+      <select id="frfR" style="width:auto"><option value="1,100">1–100 Hz</option><option value="1,400">1–400 Hz</option><option value="1,2000">1–2000 Hz</option></select></div>
+      <div id="frfChart"></div></div>
+    <div class="chart-card"><div class="chart-head"><h3 data-i18n="sim.modes">Mode shapes</h3><div class="exp" data-exp="modes"></div></div><div id="modesChart"></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= ANALYZE ================= -->
+<section class="page" id="p-analyze">
+<div class="phead"><div class="wrap"><span class="badge live" data-i18n="badge.live">Live simulation</span><h2 style="margin-top:10px" data-i18n="an.title">Results & visualization</h2><p data-i18n="an.sub"></p></div></div>
+<div class="wrap" style="padding-top:40px;padding-bottom:88px">
+  <div class="card" style="margin-bottom:24px"><h3 style="margin:0 0 4px;font-size:17px" data-i18n="an.compare">Compare configurations</h3><p class="small muted" style="margin:0 0 10px" data-i18n="an.compare.p"></p>
+    <div class="cmp" id="cmpChips"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="cmpAdd" style="width:auto;max-width:100%"></select><button id="cmpBtn" data-i18n="an.add">Add</button>
+    <label style="display:flex;align-items:center;gap:6px;margin-inline-start:auto"><input type="checkbox" id="atRes" style="width:auto"> <span data-i18n="an.res">at first resonance</span></label></div></div>
+  <div class="grid2 wide">
+    <div class="chart-card"><div class="chart-head"><div><h3 data-i18n="an.c1"></h3><span class="small muted" id="c1s"></span></div><div class="exp" data-exp="c1"></div></div><div id="c1"></div></div>
+    <div class="chart-card"><div class="chart-head"><div><h3 data-i18n="an.c2"></h3><span class="small muted" id="c2s"></span></div><div class="exp" data-exp="c2"></div></div><div id="c2"></div></div>
+    <div class="chart-card"><div class="chart-head"><div><h3 data-i18n="an.c3"></h3><span class="small muted" id="c3s"></span></div><div class="exp" data-exp="c3"></div></div><select id="c3q" style="width:auto;margin-bottom:6px"><option value="V" data-i18n="q.Vpeak">Peak voltage</option><option value="P" data-i18n="q.P">Average power</option></select><div id="c3"></div></div>
+    <div class="chart-card"><div class="chart-head"><div><h3 data-i18n="an.c4"></h3><span class="small muted" id="c4s"></span></div><div class="exp" data-exp="c4"></div></div><select id="c4q" style="width:auto;margin-bottom:6px"><option value="ts" data-i18n="th.ts">Substrate thickness tₛ</option><option value="tp" data-i18n="th.tp">Piezo layer thickness tₚ</option><option value="h" data-i18n="th.h">Total thickness (scaled)</option></select><div id="c4"></div></div>
+  </div>
+  <div class="card" style="margin-top:24px"><h3 style="margin:0 0 6px;font-size:19px" id="cmpTitle"></h3><div class="scroll"><table class="vt" id="cmpTable"></table></div></div>
+  <div class="card" style="margin-top:24px"><h3 style="margin:0 0 6px;font-size:19px" data-i18n="an.valid"></h3><p class="small muted" data-i18n="an.valid.p"></p>
+    <div class="scroll"><table class="vt" id="validTable"></table></div>
+    <h3 style="font-size:16px" data-i18n="an.param"></h3><div class="scroll"><table class="vt" id="paramTable"></table></div>
+    <h3 style="font-size:16px" data-i18n="an.mode1"></h3><div class="scroll"><table class="vt" id="m1Table"></table></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= APPLICATIONS ================= -->
+<section class="page" id="p-applications">
+<div class="phead"><div class="wrap"><h2 data-i18n="app.title">Applications</h2><p data-i18n="app.sub"></p></div></div>
+<div class="wrap" style="padding-top:40px;padding-bottom:88px"><div class="grid2" id="appGrid"></div><p class="note" style="margin-top:20px" id="appNote"></p></div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="page" id="p-research">
+<div class="phead"><div class="wrap"><h2 data-i18n="res.title">Research & resources</h2><p data-i18n="res.sub"></p></div></div>
+<div class="wrap rz">
+  <div>
+    <div class="card" id="thesisCard"></div>
+    <div class="filters"><input id="rSearch" type="search" style="flex:1 1 220px" aria-label="Search"><select id="rType" style="width:auto"></select></div>
+    <div class="card"><h3 style="margin:0 0 4px;font-size:18px" data-i18n="res.refs"></h3><div id="refList"></div></div>
+    <div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:18px" data-i18n="res.community"></h3><div id="commList"></div></div>
+    <div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:18px" data-i18n="res.edu"></h3><div id="eduList"></div></div>
+  </div>
+  <div>
+    <form class="card rform" id="rForm" novalidate>
+      <h3 style="margin:0 0 4px;font-size:18px" data-i18n="res.submit"></h3><p class="small muted" style="margin:0" data-i18n="res.submit.p"></p>
+      <div class="row"><label for="rf-title" data-i18n="f.title"></label><input id="rf-title" name="title" maxlength="200" required><div class="msg" data-for="title"></div></div>
+      <div class="row"><label for="rf-authors" data-i18n="f.authors"></label><input id="rf-authors" name="authors" maxlength="300" required><div class="msg" data-for="authors"></div></div>
+      <div class="grid2" style="gap:10px"><div class="row"><label for="rf-year" data-i18n="f.year"></label><input id="rf-year" name="year" type="number" inputmode="numeric" min="1880" max="2100"><div class="msg" data-for="year"></div></div>
+      <div class="row"><label for="rf-type" data-i18n="f.type"></label><select id="rf-type" name="type"></select></div></div>
+      <div class="row"><label for="rf-venue" data-i18n="f.venue"></label><input id="rf-venue" name="venue" maxlength="200"></div>
+      <div class="row"><label for="rf-url" data-i18n="f.url"></label><input id="rf-url" name="url" type="url" maxlength="500" placeholder="https://"><div class="msg" data-for="url"></div></div>
+      <div class="row"><label for="rf-abstract" data-i18n="f.abstract"></label><textarea id="rf-abstract" name="abstract" rows="4" maxlength="2000"></textarea></div>
+      <div class="row"><label for="rf-name" data-i18n="f.name"></label><input id="rf-name" name="name" maxlength="80"></div>
+      <div class="row"><button class="primary" type="submit" data-i18n="f.send">Submit for review</button></div>
+      <p class="small" id="rfStatus" role="status"></p>
+    </form>
+    <div class="card" style="margin-top:16px" id="mineCard" hidden><h3 style="margin:0 0 4px;font-size:16px" data-i18n="res.mine"></h3><div id="mineList"></div></div>
+    <div class="card" style="margin-top:16px" id="modCard" hidden><h3 style="margin:0 0 4px;font-size:16px" data-i18n="res.mod"></h3><div id="modList"></div></div>
+    <details class="card" style="margin-top:16px" id="adminBox" hidden><summary data-i18n="admin.tok">Admin token (self-hosted server)</summary><div style="display:flex;gap:8px;margin-top:10px"><input id="adminTok" type="password" autocomplete="off"><button id="adminSet" type="button" data-i18n="admin.set">Set</button></div></details>
+  </div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="fbrand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0e2148"/><path d="M5 18 Q16 10 27 13" stroke="#12b8cc" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M5 22 Q16 14 27 17" stroke="#e9806f" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>PiezoLab</b> · <span data-i18n="tagline"></span></div><p data-i18n="foot.p"></p></div>
+  <div><p data-i18n="foot.engine"></p><p class="small" id="footRef"></p></div>
+</div></footer>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="js/engine.js?v=3"></script>
+<script src="data/reference.js?v=3"></script>
+<script src="js/i18n.js?v=3"></script>
+<script src="js/content.js?v=3"></script>
+<script src="js/charts.js?v=3"></script>
+<script src="js/store.js?v=3"></script>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/app.js?v=3"></script>
+</body>
+</html>
